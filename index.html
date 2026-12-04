@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gcrun — Cloud Run canary, rollback and watch, next to your console</title>
-<meta name="description" content="gcrun is a free CLI/TUI for Google Cloud Run, plus a Chrome side panel for one-click canary, rollback, live 5xx watch and fleet checks. Local-only: every request goes to 127.0.0.1.">
+<meta name="description" content="gcrun is an MIT open-source CLI/TUI for Google Cloud Run, plus a Chrome side panel for one-click canary, rollback, live 5xx watch and fleet checks. Local-only: every request goes to 127.0.0.1.">
 <meta property="og:title" content="gcrun — Cloud Run side panel">
 <meta property="og:description" content="Validate a canary in one click, roll back in one more. Free CLI and TUI; Pro unlocks the Chrome side panel.">
 <meta property="og:type" content="website">
@@ -59,9 +59,9 @@
 
   <h1>Canary, rollback and watch for Cloud Run — right next to the console.</h1>
   <p class="lede">
-    <code>gcrun</code> is a command-line tool and TUI for Google Cloud Run. A Chrome side panel
-    adds one-click canary rollout with automatic rollback, live 5xx and instance watching, and
-    a fleet view across projects — all from the console tab you already have open.
+    <code>gcrun</code> is a command-line tool and TUI for Google Cloud Run — open source under MIT.
+    A Chrome side panel adds one-click canary rollout with automatic rollback, live 5xx and instance
+    watching, and a fleet view across projects — all from the console tab you already have open.
   </p>
   <div class="cta">
     <a class="btn primary" href="#pro">Get Extension Pro</a>
@@ -72,22 +72,30 @@
 
   <section id="install">
     <h2>Install</h2>
-    <h3>1. CLI and TUI (free, forever)</h3>
-    <pre><code># macOS / Linux — pick the build for your platform from the releases page
-curl -L -o gcrun https://github.com/zitrocy/gcrun-releases/releases/latest/download/gcrun-linux-amd64
+    <h3>1. CLI and TUI (MIT open-source)</h3>
+    <pre><code># macOS / Linux — pick the build for your platform
+curl -L -o gcrun https://github.com/zitrocy/gcrun/releases/latest/download/gcrun-linux-amd64
 chmod +x gcrun &amp;&amp; sudo mv gcrun /usr/local/bin/
 
 # check it
 gcrun --version
-gcrun                  # TUI: services, revisions, logs, traffic — your existing gcloud login
-gcrun serve            # local bridge the Chrome side panel talks to (127.0.0.1:8787)</code></pre>
-    <p class="small">ARM builds and macOS binaries are on the
-      <a href="https://github.com/zitrocy/gcrun-releases/releases">releases page</a>.
+gcrun                  # TUI: services, revisions, logs, traffic — your existing gcloud login</code></pre>
+    <p class="small">Source, issues and the macOS/ARM builds live in
+      <a href="https://github.com/zitrocy/gcrun">github.com/zitrocy/gcrun</a> (MIT, v0.4.0+): the whole TUI plus
+      <code>gcrun canary</code>, <code>gcrun watch</code> and <code>gcrun advisor</code>, with no license key.
       Auth uses the credentials already on your machine (<code>gcloud auth login</code> or a service account).</p>
 
-    <h3>2. Chrome side panel</h3>
-    <p>Install <em>gcrun — Cloud Run Sidepanel</em> from the
-      <a href="https://chromewebstore.google.com/detail/mobcbebnjeigolmbdalkbbipdibpilpo">Chrome Web Store</a> (v0.3.1, 8 languages), open any
+    <h3>2. Chrome side panel (+ local bridge)</h3>
+    <p>The side panel talks to a small local bridge, <code>gcrun serve</code> (127.0.0.1:8787). The bridge is
+      <strong>not</strong> part of the MIT core, so if you want the panel, take the binary from the add-on repo —
+      it is the same CLI/TUI with <code>gcrun serve</code> and the Pro features built in:</p>
+    <pre><code># macOS / Linux — add-on build from gcrun-releases (latest: v0.3.2)
+curl -L -o gcrun https://github.com/zitrocy/gcrun-releases/releases/latest/download/gcrun-linux-amd64
+chmod +x gcrun &amp;&amp; sudo mv gcrun /usr/local/bin/
+
+gcrun serve            # local bridge the Chrome side panel talks to (127.0.0.1:8787)</code></pre>
+    <p>Then install <em>gcrun — Cloud Run Sidepanel</em> from the
+      <a href="https://chromewebstore.google.com/detail/mobcbebnjeigolmbdalkbbipdibpilpo">Chrome Web Store</a> (8 languages), open any
       <code>console.cloud.google.com/run/…</code> tab, and open the side panel. See the
       <a href="privacy.html">privacy policy</a> for exactly what it reads.</p>
     <p class="small">If your browser policy blocks the Web Store, download
@@ -97,7 +105,7 @@ gcrun serve            # local bridge the Chrome side panel talks to (127.0.0.1:
 
     <h3>3. What stays free</h3>
     <ul>
-      <li>The whole CLI and TUI: services, revisions, YAML, logs, metrics, traffic split, manual rollback</li>
+      <li>The whole CLI and TUI — open source under MIT: services, revisions, YAML, logs, metrics, traffic split, manual rollback</li>
       <li><code>gcrun canary</code>, <code>gcrun watch</code>, <code>gcrun advisor</code> in the terminal</li>
       <li>The local bridge and the panel's read-only overview</li>
     </ul>
